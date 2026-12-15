@@ -23,7 +23,7 @@ Thoron is the gas that thorium naturally turns into: a browser born from Thorium
 
 ### Is there a release I can download?
 
-Not yet. The first release will be Thoron 0.1.1 for Windows x64. What is left before it is at the top of the
+Not yet. The first release will be Thoron 0.1.5 for Windows x64. What is left before it is at the top of the
 [roadmap](https://github.com/KuchiSofts/thoron/blob/main/ROADMAP.md). Until then the packages exist only for
 people who build Thoron themselves.
 
@@ -72,9 +72,9 @@ identifier. Every host a fresh profile contacts by itself is listed, with the re
 
 ### Can I sign in to Google and use sync?
 
-Signing in to Google in the browser, Chrome sync, translation and Google's Safe Browsing need Google API keys.
-Whether the first release ships with keys of Thoron's own or without any is still open (roadmap item L.8).
-Without keys, those features are off.
+No. Signing in to Google in the browser, Chrome sync, translation and Google's Safe Browsing need Google API
+keys, and Thoron ships without them since 0.1.4 (roadmap item L.8). Signing in to Google sites in a tab works
+as in any browser. Harmful pages are stopped by Thoron adblock's phishing and malware lists instead.
 
 ## Features
 
