@@ -82,6 +82,15 @@ Thoron adblock's built-in rules also block Google's phishing and malware test pa
 Google. The measurements and the choice are in
 [SAFE_BROWSING.md](https://github.com/KuchiSofts/thoron/blob/main/docs/security/SAFE_BROWSING.md).
 
+## Secure connections
+
+From 0.1.7 (roadmap item S.21) Thoron tries `https://` first for every `http://` address, and shows a
+warning before it loads a page that has no secure version. **Continue to site** on the warning opens that
+one site, and Thoron remembers the choice for it. The setting is at `chrome://settings/security`, under
+**Always use secure connections** (on for public and private sites by default, on for public sites only, or off), and an update never changes a choice you made.
+Step by step:
+[Secure connections](https://github.com/KuchiSofts/thoron/blob/main/docs/user/SECURE_CONNECTIONS.md).
+
 ## The sandbox
 
 Thoron keeps Chromium's sandbox, and checks it for every release.
@@ -98,7 +107,7 @@ Other settings that keep you safe:
 - Flags that weaken security start with a warning on `chrome://flags`, and so does "Allow Third-Party
   Extension Downloads".
 - Extra command-line flags are read only from Thoron's own `thoron-flags.conf`, never from Thorium's file.
-- Thorium's hidden pages `chrome://eggs` and `chrome://robot` are gone, and `chrome://authors` makes no
+- The inherited hidden pages `chrome://eggs` and `chrome://robot` are gone, and `chrome://authors` makes no
   network requests.
 
 ## Signed releases
@@ -136,7 +145,7 @@ once. What is done then, for each of the four keys, is in
 
 ## Upstream changes
 
-Every change taken from upstream Thorium or Chromium passes an automatic audit first
+Every change taken from upstream or Chromium passes an automatic audit first
 ([tools/audit](https://github.com/KuchiSofts/thoron/tree/main/tools/audit)). It looks for added binaries
 (including programs disguised as images), submodule changes, network endpoints, download-and-run and
 persistence code, and changes to security features. A person reviews every finding.
@@ -165,7 +174,7 @@ Please report it privately, never in a public issue, pull request or discussion.
 |---|---|
 | Thoron's own code: updater, import, packaging, portable encryption, Thoron's patches | Thoron, as above |
 | Chromium itself | The Chromium project, at https://issues.chromium.org (security template) |
-| Upstream Thorium's patches | Thoron, as above. Thoron coordinates with the Thorium project |
+| Upstream's patches | Thoron, as above. Thoron coordinates with the Thorium project |
 | The uBlock Origin extension | Its authors, at https://github.com/gorhill/uBlock |
 
 Details: [SECURITY.md](https://github.com/KuchiSofts/thoron/blob/main/SECURITY.md).

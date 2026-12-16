@@ -9,7 +9,7 @@ KuchiSofts.
 
 ## Status
 
-- Thoron 0.1.5, the first public release, is out for Windows 11 x64, built on Chromium 159.0.8154.34:
+- Thoron 0.1.9 is out for Windows 11 x64, built on Chromium 160.0.8195.19 with its security fixes:
   [download `ThoronSetup.exe`](https://github.com/KuchiSofts/thoron/releases/latest/download/ThoronSetup.exe) or pick a file from the [latest release](https://github.com/KuchiSofts/thoron/releases/latest).
 - Linux and ARM64 follow; until then those packages exist only for people who build Thoron themselves
   ([Building from source](Building-from-source)).
@@ -92,7 +92,7 @@ These apply from the first release. The roadmap says what is still open.
 - Every release is built from a tagged commit, and its build details (Chromium version, toolchain, the
   commit) ship in `BUILDINFO.json`. What a release is built from is in the repository, and anyone can check
   it.
-- Every change taken from upstream Thorium or Chromium passes an automatic audit and a human review before
+- Every change taken from upstream or Chromium passes an automatic audit and a human review before
   it lands.
 - Everyone whose work Thoron builds on is named in
   [CREDITS.md](https://github.com/KuchiSofts/thoron/blob/main/CREDITS.md), with every licence in

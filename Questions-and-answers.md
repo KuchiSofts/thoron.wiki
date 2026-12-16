@@ -4,7 +4,7 @@
 
 ### Why another browser?
 
-Thoron keeps what makes Thorium fast and adds a set of commitments that apply from its first release: every
+Thoron keeps the speed work it inherits and adds a set of commitments that apply from its first release: every
 release built from a tagged commit, signed update manifests and checksums, an updater that refuses anything
 unsigned, altered or older, updates and imports that never touch your profile, no telemetry, security fixes on
 a schedule, an audit of every upstream change, and credit for everyone it builds on. It also adds its own ad
@@ -23,9 +23,10 @@ Thoron is the gas that thorium naturally turns into: a browser born from Thorium
 
 ### Is there a release I can download?
 
-Not yet. The first release will be Thoron 0.1.5 for Windows x64. What is left before it is at the top of the
-[roadmap](https://github.com/KuchiSofts/thoron/blob/main/ROADMAP.md). Until then the packages exist only for
-people who build Thoron themselves.
+Yes. Thoron 0.1.9 for Windows 11 x64 is in the
+[latest release](https://github.com/KuchiSofts/thoron/releases/latest), with `ThoronSetup.exe`, the installers
+and the portable packages. Linux and ARM64 follow; what is left is in the
+[roadmap](https://github.com/KuchiSofts/thoron/blob/main/ROADMAP.md).
 
 ### What is the licence?
 
@@ -145,7 +146,7 @@ Open an issue with the bug form in the [issues](https://github.com/KuchiSofts/th
   is installed or portable;
 - whether it also happens in a new profile: start Thoron with `--user-data-dir=<an empty folder>` and try
   again;
-- whether it also happens in Chromium or upstream Thorium of the same version.
+- whether it also happens in Chromium or in Thorium of the same version.
 
 Never attach files from your real profile or a crash dump (`.dmp`): they can contain passwords, cookies and
 history. Describe a crash in words. Check [Troubleshooting](Troubleshooting) first.

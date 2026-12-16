@@ -5,7 +5,7 @@ your profile inside the folder. Nothing is installed. This page is about Windows
 is on [Install on Linux](Install-on-Linux#the-portable-package), and its passphrase lock below
 ([On Linux](#on-linux)).
 
-The portable packages of Thoron 0.1.5 for Windows x64 are in the [latest release](https://github.com/KuchiSofts/thoron/releases/latest).
+The portable packages of Thoron 0.1.9 for Windows x64 are in the [latest release](https://github.com/KuchiSofts/thoron/releases/latest).
 
 ## What the folder holds
 
@@ -186,7 +186,7 @@ The full guide: [PORTABLE_PASSPHRASE.md](https://github.com/KuchiSofts/thoron/bl
 
 ## Take over a Thorium portable folder
 
-An upstream Thorium portable folder keeps its passwords and cookies unprotected. To move it into a Thoron
+A Thorium portable folder keeps its passwords and cookies unprotected. To move it into a Thoron
 portable copy, with the Thoron copy closed and its `User Data` empty, run the program `thoron-adopt-portable.exe`
 from the release's tools file, `thoron-<version>-win-x64-tools.zip`, checked against `SHA256SUMS` and unpacked
 (until a release is out, `cargo build --release --locked -p thoron-adopt-portable` builds it from the repository
