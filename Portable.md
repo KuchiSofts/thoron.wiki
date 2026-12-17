@@ -5,7 +5,7 @@ your profile inside the folder. Nothing is installed. This page is about Windows
 is on [Install on Linux](Install-on-Linux#the-portable-package), and its passphrase lock below
 ([On Linux](#on-linux)).
 
-The portable packages of Thoron 0.1.9 for Windows x64 are in the [latest release](https://github.com/KuchiSofts/thoron/releases/latest).
+The portable packages of Thoron 0.1.10 for Windows x64 are in the [latest release](https://github.com/KuchiSofts/thoron/releases/latest).
 
 ## What the folder holds
 
@@ -104,7 +104,7 @@ On a USB drive:
 
 On another PC, or under another Windows account, your bookmarks, history, settings and extensions come
 along. Saved passwords and sign-ins do not: they are locked to the Windows account that saved them, and may
-be lost. The passphrase lock below is the answer to that. Until a release has it:
+be lost. The passphrase lock below is the answer to that. In a copy that is not locked:
 
 1. Do not keep passwords in a portable copy. When it offers to save one, decline.
 2. Do not import passwords into a portable copy.
@@ -115,9 +115,9 @@ be lost. The passphrase lock below is the answer to that. Until a release has it
 A portable copy can lock its saved passwords and cookies (your sign-ins) with a passphrase. They then open on
 any PC once you type it, and stay locked for anyone else who holds the drive.
 
-Status: built and tested on test copies, on a second PC (a copy locked on one PC opened on a clean Windows
-with its passphrase, sign-ins and settings intact) and on Linux end to end. It is not in a release yet, and
-an independent security review is still to come.
+Status: in the Windows releases since 0.1.5. It was tested on test copies, on a second PC (a copy locked on
+one PC opened on a clean Windows with its passphrase, sign-ins and settings intact) and on Linux end to end.
+An independent security review is still to come.
 
 ### Lock a copy
 
@@ -128,8 +128,11 @@ an independent security review is still to come.
 4. It shows a recovery key: eight groups of four characters. Write it down and keep it apart from the drive.
    Type its last group to confirm, and choose **Lock this copy**.
 
-The copy keeps working at once. From then on, on another PC, Thoron shows its own small window before it
-opens anything:
+The copy keeps working at once. Close Thoron and start it again soon: the lock gives the copy a new key,
+and that start encrypts the saved passwords, cookies, cards and Thoron Mail's passwords again with it (a
+checked copy of each database first; if anything fails, the page names the database and Thoron tries again
+at its next start). From then on, on another PC, Thoron shows its
+own small window before it opens anything:
 
 - Type the passphrase and choose **Unlock**. **Quit** closes Thoron without opening anything.
 - Tick **Remember this PC** there and you need not type it on that PC again. It is kept in the copy's
@@ -148,7 +151,10 @@ All on `chrome://thoron-portable` in the unlocked copy:
 - Remembering or forgetting this PC (**Remember this PC**, **Forget this PC**) acts on the PC and Windows
   account you are on.
 - Removing the lock (**Remove the lock**) needs the passphrase. The passwords and sign-ins then open only on
-  this PC and this Windows account again.
+  this PC and this Windows account again, and every saved value opens.
+- Keep `Thoron Portable Key.prelock` with the key file in every backup. If it is missing or damaged while
+  saved values still need it, the start asks: **No** quits so you can put it back, **Yes** keeps a copy of
+  those databases aside (never deleted) and takes out only the values that cannot be opened.
 
 ### What it covers
 
@@ -189,8 +195,8 @@ The full guide: [PORTABLE_PASSPHRASE.md](https://github.com/KuchiSofts/thoron/bl
 A Thorium portable folder keeps its passwords and cookies unprotected. To move it into a Thoron
 portable copy, with the Thoron copy closed and its `User Data` empty, run the program `thoron-adopt-portable.exe`
 from the release's tools file, `thoron-<version>-win-x64-tools.zip`, checked against `SHA256SUMS` and unpacked
-(until a release is out, `cargo build --release --locked -p thoron-adopt-portable` builds it from the repository
-into `target\release`):
+(or build it from the repository: `cargo build --release --locked -p thoron-adopt-portable` puts it into
+`target\release`):
 
 ```powershell
 .\thoron-adopt-portable.exe --from <the Thorium portable folder> --into <ThoronPortable>
@@ -204,9 +210,9 @@ remember that deleted files on a USB drive can often be recovered.
 
 ## Updates
 
-A portable copy updates itself from its About page once releases are published: its own updater unpacks the
-new version beside the old one, puts it in place and refreshes the launcher, and the relaunch runs it. Until
-then, or if you prefer it, you update by hand. Both ways, and rolling back to the version before, are on
+A portable copy updates itself from its About page: its own updater unpacks the new version beside the old
+one, puts it in place and refreshes the launcher, and the relaunch runs it. If you prefer it, you update by
+hand. Both ways, and rolling back to the version before, are on
 [Updates](Updates#a-portable-copy).
 
 ## Remove a portable copy

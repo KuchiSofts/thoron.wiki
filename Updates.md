@@ -6,7 +6,9 @@ deletes, moves or changes your bookmarks, passwords, history, tabs or extensions
 Status: the updater is in the browser and covered by its unit tests. With builds signed by Thoron's real
 release key, an installed Thoron and a portable copy have each updated themselves from the About page to the
 next build, with one relaunch and the profile kept. Releases are published since 0.1.5, and on 2026-12-15 an
-installed Thoron updated itself from build 3401 to the published 0.1.5 this way. You can also update by hand
+installed Thoron updated itself from build 3401 to the published 0.1.5 this way. On 2026-12-17 an installed
+Thoron 0.1.5 and a portable copy of 0.1.5, each started and left alone, updated themselves to the published
+0.1.9 ten minutes after their start, with one relaunch. You can also update by hand
 ([below](#updating-by-hand)).
 
 ## How it works
@@ -51,7 +53,7 @@ User-Agent is `Thoron-Update` instead of the browser's, so not even the version 
 from HTTPS is refused. GitHub answers with a redirect to its file host (`objects.githubusercontent.com` or
 `release-assets.githubusercontent.com`). A proxy set in Windows is used, as for any page.
 
-The update never opens `User Data`. What the updater keeps (the serial number of the newest manifest it
+The update never opens a profile. What the updater keeps (the serial number of the newest manifest it
 accepted, and the statements that introduce a new signing key) is in the browser's `Local State`, outside
 every profile.
 
@@ -136,7 +138,7 @@ so there is never an administrator prompt, and it stores no password.
 
 ## A portable copy
 
-A portable copy updates itself from its About page once releases are published. Its updater unpacks the new
+A portable copy updates itself from its About page. Its updater unpacks the new
 version beside the old one, puts it in place and refreshes `Thoron.exe`, and the relaunch runs it. Your
 profile is not touched.
 
@@ -251,7 +253,7 @@ against it, so Thoron finds the published releases by itself. To update by hand 
 
 ## On Linux
 
-- The `.deb` is updated by apt, from Thoron's signed APT repository, which goes live with the first release
+- The `.deb` is updated by apt, from Thoron's signed APT repository, which goes live with the first Linux release
   ([Install on Linux](Install-on-Linux#updates-through-apt)).
 - A portable copy and a per-user install update themselves from inside Thoron: the next release is
   downloaded, one relaunch runs it, and the profile stays as it was. Nothing asks for `sudo`.
@@ -269,8 +271,6 @@ against it, so Thoron finds the published releases by itself. To update by hand 
 
 ## Comes later
 
-- The first published release, and an installed Thoron and a portable copy updating themselves from it to
-  the next.
 - The update mode in Settings.
 - A rollback for an installed Thoron, and a profile snapshot that the browser takes by itself before an
   update to a new Chromium major version.

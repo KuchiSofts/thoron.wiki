@@ -9,7 +9,7 @@ KuchiSofts.
 
 ## Status
 
-- Thoron 0.1.9 is out for Windows 11 x64, built on Chromium 160.0.8195.19 with its security fixes:
+- Thoron 0.1.10 is out for Windows 11 x64, built on Chromium 160.0.8195.19 with its security fixes:
   [download `ThoronSetup.exe`](https://github.com/KuchiSofts/thoron/releases/latest/download/ThoronSetup.exe) or pick a file from the [latest release](https://github.com/KuchiSofts/thoron/releases/latest).
 - Linux and ARM64 follow; until then those packages exist only for people who build Thoron themselves
   ([Building from source](Building-from-source)).
@@ -35,7 +35,7 @@ JetStream and MotionMark the three came out even. The runs and the method are in
 2. Check the download before you run it ([Verifying downloads](Verifying-downloads)).
 3. At the first start, bring your bookmarks, passwords and open tabs over
    ([Import and default browser](Import-and-default-browser)).
-4. Thoron adblock is already on. The shield in the address bar is its menu ([Ad blocking](Ad-blocking)).
+4. Thoron adblock is already on. The shield in the toolbar is its menu ([Ad blocking](Ad-blocking)).
 5. Leave updates to Thoron ([Updates](Updates)).
 
 If something does not work, start with [Troubleshooting](Troubleshooting).
