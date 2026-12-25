@@ -70,6 +70,8 @@ copy.
 ## What the About page says
 
 Open it with `chrome://settings/help`. Opening it counts as asking for an update, in every update mode.
+The two rows of a release its installer refused (from Thoron 0.1.12) rest on unit tests and on a stand-in
+installer until the next check in a running browser.
 
 | The page shows | What it means |
 |---|---|
@@ -81,6 +83,8 @@ Open it with `chrome://settings/help`. Opening it counts as asking for an update
 | "Thoron `<version>` is available. This copy is updated by hand: close Thoron, then replace everything in its folder except User Data with the new package." | A portable copy found a newer release ([update it by hand](#a-portable-copy)) |
 | "Thoron `<version>` is available, but not yet for this type of computer." | The newer release has no package for your processor variant yet |
 | "Thoron `<version>` is available and needs its own installer. Download it from Thoron's releases page on GitHub." | This copy's updater is too old to apply that release. Install it with the release's installer |
+| "Thoron `<version>` is available: its installer starts the copy of Thoron installed for every user of this computer instead of updating this one." | Thoron is installed for every user of this PC too, and the installer started that copy. This copy's own looks and its daily task do not download that release again; in `auto`, **Check again** tries it once more |
+| "Thoron `<version>` is available: a newer version of Thoron is already installed for you, so this copy doesn't install it." | The installer found a newer version already installed. This copy's own looks and its daily task do not download that release again; in `auto`, **Check again** tries it once more |
 | "Thoron couldn't verify the update information, so nothing was installed: `<why>` (`<code>`)." | Something about the release files did not check out. Nothing was installed |
 | A red line with a **Check again** button | The look or the download failed. Nothing was installed. The button looks once more |
 
@@ -238,9 +242,19 @@ What you did after the backup (new bookmarks, saved passwords, open tabs) is onl
 
 ### An installed Thoron
 
-There is no rollback for an installed Thoron, and the browser does not take a profile snapshot by itself
-yet. Before you install a newer version by hand, close Thoron and copy `%LOCALAPPDATA%\Thoron\User Data`
-somewhere.
+From Thoron 0.1.12, a Thoron installed for you goes back to the release it ran before from the About page:
+"Go back to Thoron 0.1.x", then **Go back**, then **Go back** again in the warning. Thoron closes, Thoron
+Setup downloads that release's installer again, checks it against the size and SHA-256 recorded when that
+release was installed, installs it and starts Thoron again. The release you left is skipped until a newer
+one comes out. When the update crossed a Chromium major version, the snapshot taken before it is put back
+first: your bookmarks, settings, saved passwords, history, cookies, autofill data, address bar
+suggestions, most visited sites and open tabs, so what changed in them since is lost; the rest of the
+profile stays as it is, and site icons may be lost. If that snapshot does not verify, a second warning
+asks first. The line is there once a 0.1.12 or later copy has updated from a release it recorded
+(after the first update when ThoronSetup 0.1.12 or later installed it, else after the second), while no
+update is under way and Thoron runs on its own profile folder, and not on a copy installed for every
+user. Before you install a newer version by hand, close Thoron and copy
+`%LOCALAPPDATA%\Thoron\User Data` somewhere.
 
 ## Updating by hand
 
@@ -250,6 +264,8 @@ against it, so Thoron finds the published releases by itself. To update by hand 
 - Update a portable copy by hand, as above.
 - Update an installed Thoron by closing it, copying `%LOCALAPPDATA%\Thoron\User Data` somewhere as a backup,
   and running the newer installer. It replaces the program and keeps your profile.
+- ThoronSetup run by hand while Thoron or its daily task updates the same copy says so and stops, with exit
+  code 15 (from 0.1.12); start it again once that update has finished.
 
 ## On Linux
 
@@ -272,7 +288,7 @@ against it, so Thoron finds the published releases by itself. To update by hand 
 ## Comes later
 
 - The update mode in Settings.
-- A rollback for an installed Thoron, and a profile snapshot that the browser takes by itself before an
-  update to a new Chromium major version.
+- A rollback button for a portable copy, and an installed Thoron going back by itself after three crashed
+  starts of a new version.
 
 The full guide, with every command: [UPDATES.md](https://github.com/KuchiSofts/thoron/blob/main/docs/user/UPDATES.md).
